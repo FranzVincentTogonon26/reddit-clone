@@ -5,7 +5,7 @@ import { Flame, Home, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { LeftTags } from "./left-tags";
-// import { JoinCtaCard } from "./join-cta-card";
+import { JoinCtaCard } from "./join-cta-card";
 import { Tag } from "@/lib/types";
 
 const nav = [
@@ -74,7 +74,7 @@ export function LeftSidebar({
       </div>
       {showCta && (
         <div className="mt-8">
-          {/* <JoinCtaCard /> */}
+          <JoinCtaCard />
         </div>
       )}
     </aside>
