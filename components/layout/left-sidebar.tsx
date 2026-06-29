@@ -32,7 +32,7 @@ export function LeftSidebar({
 
   return (
     <aside className="hidden w-52 shrink-0 lg:block">
-      <nav className="space-y-1 pr-2">
+      <nav className="space-y-3 pr-2">
         {nav.map(({ href, label, icon: Icon, match }) => {
           const active =
             match === "home"
@@ -47,22 +47,22 @@ export function LeftSidebar({
                   : false;
 
           return (
-            <Link
-              key={match}
-              href={href}
-              className={cn(
-                "flex items-center gap-3 rounded-lg border-l-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                active && "border-primary bg-muted/60 text-foreground",
-              )}
-            >
-              <Icon
+              <Link
+                key={match}
+                href={href}
                 className={cn(
-                  "size-5 shrink-0",
-                  active ? "text-primary" : "text-muted-foreground",
+                  "flex items-center gap-3 rounded border-l-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                  active && "border-primary bg-muted/60 text-foreground",
                 )}
-              />
-              {label}
-            </Link>
+              >
+                <Icon
+                  className={cn(
+                    "size-4 shrink-0",
+                    active ? "text-primary" : "text-muted-foreground",
+                  )}
+                />
+                {label}
+              </Link>
           );
         })}
       </nav>

@@ -53,7 +53,7 @@ export function Navbar() {
           >
             <Bell className="size-5" />
           </Button>
-          <UserButton />
+          <UserButton style={{ background: "transparent" }} />
         </SignedIn>
 
         <SignedOut>

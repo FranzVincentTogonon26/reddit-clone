@@ -24,7 +24,7 @@ export function FeedSortTabs({
     { id: "top", label: "Top", icon: TrendingUp },
   ];
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-2">
       <div className="flex gap-1">
         {tabs.map(({ id, label, icon: Icon }) => {
           const active = current === id;
@@ -40,7 +40,7 @@ export function FeedSortTabs({
                   : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
               )}
             >
-              <Icon />
+              <Icon className={cn("size-4", active ? "text-primary" : "text-muted-foreground")}  />
               {label}
             </Link>
           );
