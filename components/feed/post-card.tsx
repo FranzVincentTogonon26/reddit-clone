@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { UserAvatar } from "@neondatabase/auth/react";
 import { MessageSquare, Share2 } from "lucide-react";
 import Link from "next/link";
-// import { VoteButtons } from "./vote-buttons";
+import { VoteButtons } from "./vote-buttons";
 
 function snippet(body: string, max = 160) {
   const t = body.replace(/\s+/g, " ").trim();
@@ -29,12 +29,12 @@ export function PostCard({
   const primaryTag = primarySlug ? tagsBySlug.get(primarySlug) : undefined;
   return (
     <article className="flex gap-2 rounded-xl border border-border bg-card p-3 transition-colors hover:border-border">
-      {/* <VoteButtons
+      <VoteButtons
         target="post"
         targetId={post.id}
         score={score}
         userVote={userVote}
-      /> */}
+      />
 
       <div className="min-w-0 flex-1">
         <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -62,8 +62,9 @@ export function PostCard({
               href={`/?tag=${encodeURIComponent(primaryTag.slug)}`}
               className={cn(
                 "inline-flex rounded-md px-2 py-0.5 text-xs font-medium",
-                "bg-tag-bg text-tag-text",
+                "bg-tag-bg ",
               )}
+              style={{ color: primaryTag.hashColor }}
             >
               #{primaryTag.label}
             </Link>

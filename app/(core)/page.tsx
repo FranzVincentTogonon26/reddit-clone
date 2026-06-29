@@ -1,14 +1,14 @@
 import { FeedSortTabs } from "@/components/feed/feed-sort-tabs";
 import { PostCard } from "@/components/feed/post-card";
-// import { RightTrending } from "@/components/layout/right-trending";
-import { auth, getSessionUser } from "@/lib/auth";
+import { RightTrending } from "@/components/layout/right-trending";
+import { getSessionUser } from "@/lib/auth";
 import {
   batchAuthorsForIds,
   listPostsSorted,
   listTags,
 } from "@/lib/db/queries";
-// import { getTrendingToday } from "@/lib/trending";
-import { FeedSort, Tag } from "@/lib/types";
+import { getTrendingToday } from "@/lib/trending";
+import { FeedSort } from "@/lib/types";
 
 export default async function Home({
   searchParams,
@@ -34,7 +34,7 @@ export default async function Home({
     authorById.set(sessionUser.id, sessionUser);
   }
 
-  // const trending = getTrendingToday();
+  const trending = getTrendingToday();
 
   const cards = rows.map((row) => {
     const author = authorById.get(row.post.authorId);
@@ -64,8 +64,7 @@ export default async function Home({
         </div>
       </div>
       <aside className="hidden w-72 shrink-0 space-y-6 lg:block">
-        {/* <RightTrending items={trending} /> */}
-        {/* <RightTopTags /> */}
+        <RightTrending items={trending} />
       </aside>
     </div>
   );
